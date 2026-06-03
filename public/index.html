@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>真心话大冒险 ✨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="particles"></div>
+
+  <!-- ===== WELCOME ===== -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-dog" id="welcome-dog">
+      <svg viewBox="0 0 200 200" class="dog-svg">
+        <defs>
+          <radialGradient id="bodyGrad" cx="50%" cy="40%" r="50%">
+            <stop offset="0%" stop-color="#FFD700"/>
+            <stop offset="100%" stop-color="#E8A317"/>
+          </radialGradient>
+          <radialGradient id="earGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E8A317"/>
+            <stop offset="100%" stop-color="#C4860F"/>
+          </radialGradient>
+          <radialGradient id="eyeShine" cx="40%" cy="35%" r="50%">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="100%" stop-color="#2D2D2D"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="65" cy="60" rx="25" ry="35" fill="url(#earGrad)" class="ear-left" transform="rotate(-15,65,60)"/>
+        <ellipse cx="135" cy="60" rx="25" ry="35" fill="url(#earGrad)" class="ear-right" transform="rotate(15,135,60)"/>
+        <ellipse cx="100" cy="100" rx="55" ry="50" fill="url(#bodyGrad)"/>
+        <ellipse cx="100" cy="115" rx="35" ry="28" fill="#FFF8E7"/>
+        <ellipse cx="80" cy="90" rx="10" ry="12" fill="url(#eyeShine)" class="eye-left">
+          <animate attributeName="ry" values="12;1;12" dur="4s" begin="2s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="120" cy="90" rx="10" ry="12" fill="url(#eyeShine)" class="eye-right">
+          <animate attributeName="ry" values="12;1;12" dur="4s" begin="2s" repeatCount="indefinite"/>
+        </ellipse>
+        <circle cx="82" cy="92" r="4" fill="#1a1a2e"/>
+        <circle cx="122" cy="92" r="4" fill="#1a1a2e"/>
+        <ellipse cx="100" cy="108" rx="8" ry="5" fill="#2D2D2D"/>
+        <path d="M92 115 Q100 125 108 115" fill="none" stroke="#2D2D2D" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M97 119 Q100 130 103 119" fill="#FF6B8A">
+          <animate attributeName="d" values="M97 119 Q100 130 103 119;M97 119 Q100 136 103 119;M97 119 Q100 130 103 119" dur="2s" repeatCount="indefinite"/>
+        </path>
+        <ellipse cx="68" cy="108" rx="12" ry="6" fill="#FF9999" opacity="0.4"/>
+        <ellipse cx="132" cy="108" rx="12" ry="6" fill="#FF9999" opacity="0.4"/>
+        <path d="M155 130 Q175 100 168 70" fill="none" stroke="#E8A317" stroke-width="10" stroke-linecap="round" class="tail">
+          <animate attributeName="d" values="M155 130 Q175 100 168 70;M155 130 Q185 110 180 75;M155 130 Q175 100 168 70" dur="0.6s" repeatCount="indefinite"/>
+        </path>
+        <circle cx="40" cy="50" r="3" fill="#FFD700" opacity="0.8">
+          <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="160" cy="45" r="2" fill="#FFD700" opacity="0.8">
+          <animate attributeName="opacity" values="0;1;0" dur="2.5s" begin="0.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+    <h1 class="glow-title"><span class="title-heart">❤</span> 真心话大冒险 <span class="title-heart">❤</span></h1>
+    <p class="subtitle">和TA一起，开启一段有趣的对话之旅</p>
+    <div class="welcome-btns">
+      <button class="btn-glow" onclick="createRoom()"><span>🏠 创建房间</span></button>
+      <button class="btn-outline" onclick="showJoin()"><span>🚪 加入房间</span></button>
+    </div>
+  </div>
+
+  <!-- ===== NAME SETUP (before create/join) ===== -->
+  <div id="screen-name" class="screen">
+    <div class="dog-small" id="dog-name">
+      <svg viewBox="0 0 120 120" class="dog-svg-small">
+        <ellipse cx="40" cy="35" rx="15" ry="20" fill="#E8A317" transform="rotate(-15,40,35)"/>
+        <ellipse cx="80" cy="35" rx="15" ry="20" fill="#E8A317" transform="rotate(15,80,35)"/>
+        <ellipse cx="60" cy="60" rx="33" ry="30" fill="#FFD700"/>
+        <ellipse cx="60" cy="70" rx="21" ry="17" fill="#FFF8E7"/>
+        <ellipse cx="48" cy="54" rx="6" ry="7" fill="#2D2D2D"/>
+        <ellipse cx="72" cy="54" rx="6" ry="7" fill="#2D2D2D"/>
+        <circle cx="49" cy="56" r="2.5" fill="#fff"/>
+        <circle cx="73" cy="56" r="2.5" fill="#fff"/>
+        <ellipse cx="60" cy="65" rx="5" ry="3" fill="#2D2D2D"/>
+        <path d="M55 70 Q60 77 65 70" fill="none" stroke="#2D2D2D" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <h2>输入你的名字</h2>
+    <div class="setup-form">
+      <div class="input-group">
+        <input type="text" id="my-name" placeholder="输入昵称..." maxlength="10">
+      </div>
+      <button class="btn-glow" id="name-confirm-btn" onclick="confirmName()"><span>确认</span></button>
+    </div>
+  </div>
+
+  <!-- ===== CREATE ROOM ===== -->
+  <div id="screen-create" class="screen">
+    <button class="btn-back" onclick="showScreen('welcome')">← 返回</button>
+    <div class="dog-small">
+      <svg viewBox="0 0 120 120" class="dog-svg-small">
+        <ellipse cx="40" cy="35" rx="15" ry="20" fill="#E8A317" transform="rotate(-15,40,35)"/>
+        <ellipse cx="80" cy="35" rx="15" ry="20" fill="#E8A317" transform="rotate(15,80,35)"/>
+        <ellipse cx="60" cy="60" rx="33" ry="30" fill="#FFD700"/>
+        <ellipse cx="60" cy="70" rx="21" ry="17" fill="#FFF8E7"/>
+        <ellipse cx="48" cy="54" rx="6" ry="7" fill="#2D2D2D"/>
+        <ellipse cx="72" cy="54" rx="6" ry="7" fill="#2D2D2D"/>
+        <circle cx="49" cy="56" r="2.5" fill="#fff"/>
+        <circle cx="73" cy="56" r="2.5" fill="#fff"/>
+        <ellipse cx="60" cy="65" rx="5" ry="3" fill="#2D2D2D"/>
+        <path d="M55 70 Q60 77 65 70" fill="none" stroke="#2D2D2D" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <h2>创建房间</h2>
+    <p class="game-intro">房间号已生成，把号码告诉对方吧！</p>
+    <div class="room-code-display" id="room-code-display">------</div>
+    <div class="waiting-animation" id="waiting-anim">
+      <span>.</span><span>.</span><span>.</span>
+    </div>
+    <p class="waiting-text" id="waiting-text">等待对方加入...</p>
+  </div>
+
+  <!-- ===== JOIN ROOM ===== -->
+  <div id="screen-join" class="screen">
+    <button class="btn-back" onclick="showScreen('welcome')">← 返回</button>
+    <div class="dog-small">
+      <svg viewBox="0 0 120 120" class="dog-svg-small">
+        <ellipse cx="40" cy="35" rx="15" ry="20" fill="#E8A317" transform="rotate(-15,40,35)"/>
+        <ellipse cx="80" cy="35" rx="15" ry="20" fill="#E8A317" transform="rotate(15,80,35)"/>
+        <ellipse cx="60" cy="60" rx="33" ry="30" fill="#FFD700"/>
+        <ellipse cx="60" cy="70" rx="21" ry="17" fill="#FFF8E7"/>
+        <ellipse cx="48" cy="54" rx="6" ry="7" fill="#2D2D2D"/>
+        <ellipse cx="72" cy="54" rx="6" ry="7" fill="#2D2D2D"/>
+        <circle cx="49" cy="56" r="2.5" fill="#fff"/>
+        <circle cx="73" cy="56" r="2.5" fill="#fff"/>
+        <ellipse cx="60" cy="65" rx="5" ry="3" fill="#2D2D2D"/>
+        <path d="M55 70 Q60 77 65 70" fill="none" stroke="#2D2D2D" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <h2>加入房间</h2>
+    <div class="setup-form">
+      <div class="input-group">
+        <label>输入对方的房间号</label>
+        <input type="text" id="room-code-input" placeholder="例如：ABC4" maxlength="4" style="text-transform:uppercase;letter-spacing:8px;font-weight:800;">
+      </div>
+      <button class="btn-glow" onclick="joinRoom()"><span>🚪 加入</span></button>
+    </div>
+    <div id="join-error" class="error-msg"></div>
+  </div>
+
+  <!-- ===== GAME SELECTION ===== -->
+  <div id="screen-games" class="screen">
+    <div class="dog-small" id="dog-games">
+      <svg viewBox="0 0 120 120" class="dog-svg-small">
+        <ellipse cx="40" cy="35" rx="15" ry="20" fill="#E8A317" transform="rotate(-15,40,35)"/>
+        <ellipse cx="80" cy="35" rx="15" ry="20" fill="#E8A317" transform="rotate(15,80,35)"/>
+        <ellipse cx="60" cy="60" rx="33" ry="30" fill="#FFD700"/>
+        <ellipse cx="60" cy="70" rx="21" ry="17" fill="#FFF8E7"/>
+        <ellipse cx="48" cy="54" rx="6" ry="7" fill="#2D2D2D"/>
+        <ellipse cx="72" cy="54" rx="6" ry="7" fill="#2D2D2D"/>
+        <circle cx="49" cy="56" r="2.5" fill="#fff"/>
+        <circle cx="73" cy="56" r="2.5" fill="#fff"/>
+        <ellipse cx="60" cy="65" rx="5" ry="3" fill="#2D2D2D"/>
+        <path d="M55 70 Q60 77 65 70" fill="none" stroke="#2D2D2D" stroke-width="1.5"/>
+        <path d="M93 78 Q105 60 100 42" fill="none" stroke="#E8A317" stroke-width="6" stroke-linecap="round" class="tail-small">
+          <animate attributeName="d" values="M93 78 Q105 60 100 42;M93 78 Q110 60 106 48;M93 78 Q105 60 100 42" dur="0.5s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+    </div>
+    <h2>选择游戏</h2>
+    <p class="game-intro" id="game-intro-text">选一个游戏决出胜负吧！</p>
+    <div class="game-grid">
+      <div class="game-card" onclick="emitGameChoice('rps')">
+        <div class="game-icon">✂️</div>
+        <div class="game-name">石头剪刀布</div>
+        <div class="game-desc">三局两胜</div>
+      </div>
+      <div class="game-card" onclick="emitGameChoice('dice')">
+        <div class="game-icon">🎲</div>
+        <div class="game-name">摇骰子</div>
+        <div class="game-desc">谁点数大谁赢</div>
+      </div>
+      <div class="game-card" onclick="emitGameChoice('guess')">
+        <div class="game-icon">🔢</div>
+        <div class="game-name">猜数字</div>
+        <div class="game-desc">一人想一人猜</div>
+      </div>
+      <div class="game-card" onclick="emitGameChoice('wheel')">
+        <div class="game-icon">🎡</div>
+        <div class="game-name">幸运转盘</div>
+        <div class="game-desc">转到谁谁赢</div>
+      </div>
+      <div class="game-card" onclick="emitGameChoice('draw')">
+        <div class="game-icon">🎴</div>
+        <div class="game-name">抽签</div>
+        <div class="game-desc">抽到短签输</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RPS ===== -->
+  <div id="screen-rps" class="screen game-screen">
+    <h2>✂️ 石头剪刀布</h2>
+    <p class="game-status" id="rps-status">三局两胜！请选择出手</p>
+    <div class="rps-scoreboard">
+      <div class="score-item"><span id="rps-p1-name">P1</span>: <span id="rps-p1-score">0</span></div>
+      <div class="score-divider">VS</div>
+      <div class="score-item"><span id="rps-p2-name">P2</span>: <span id="rps-p2-score">0</span></div>
+    </div>
+    <div class="rps-battle">
+      <div class="rps-player" id="rps-my-choice">⏳</div>
+      <div class="rps-vs">VS</div>
+      <div class="rps-player" id="rps-their-choice">⏳</div>
+    </div>
+    <div class="rps-choices" id="rps-choices">
+      <button class="rps-btn" onclick="rpsPick('rock')">✊</button>
+      <button class="rps-btn" onclick="rpsPick('paper')">✋</button>
+      <button class="rps-btn" onclick="rpsPick('scissors')">✌️</button>
+    </div>
+    <div id="rps-result" class="game-status"></div>
+  </div>
+
+  <!-- ===== DICE ===== -->
+  <div id="screen-dice" class="screen game-screen">
+    <h2>🎲 摇骰子</h2>
+    <p class="game-status" id="dice-status">等待摇骰子...</p>
+    <div class="dice-area">
+      <div class="dice-player"><div class="dice-label" id="dice-p1-label">P1</div><div class="dice" id="dice-1">⚀</div></div>
+      <div class="dice-vs">VS</div>
+      <div class="dice-player"><div class="dice-label" id="dice-p2-label">P2</div><div class="dice" id="dice-2">⚀</div></div>
+    </div>
+    <button class="btn-glow" id="dice-roll-btn" onclick="emitRollDice()"><span>🎲 摇骰子！</span></button>
+    <div id="dice-result" class="game-status"></div>
+  </div>
+
+  <!-- ===== NUMBER GUESS ===== -->
+  <div id="screen-guess" class="screen game-screen">
+    <h2>🔢 猜数字</h2>
+    <p class="game-status" id="guess-status">等待游戏开始...</p>
+    <div class="guess-area">
+      <div id="guess-set-phase">
+        <p class="guess-hint" id="guess-set-hint">请输入一个1-100之间的数字让对方猜</p>
+        <div class="guess-input-area">
+          <input type="number" id="guess-set-input" min="1" max="100" placeholder="1-100">
+          <button class="btn-glow guess-submit" onclick="emitSetNumber()"><span>确认</span></button>
+        </div>
+      </div>
+      <div id="guess-play-phase" style="display:none">
+        <p class="guess-hint" id="guess-hint-text">范围 1 - 100</p>
+        <div class="guess-input-area">
+          <input type="number" id="guess-input" min="1" max="100" placeholder="猜数字">
+          <button class="btn-glow guess-submit" onclick="emitMakeGuess()"><span>猜！</span></button>
+        </div>
+        <div class="guess-history" id="guess-history"></div>
+      </div>
+    </div>
+    <div id="guess-result" class="game-status"></div>
+  </div>
+
+  <!-- ===== WHEEL ===== -->
+  <div id="screen-wheel" class="screen game-screen">
+    <h2>🎡 幸运转盘</h2>
+    <p class="game-status" id="wheel-status">点击旋转，转到谁谁赢！</p>
+    <div class="wheel-container">
+      <canvas id="wheel-canvas" width="300" height="300"></canvas>
+      <button class="btn-glow" id="wheel-spin-btn" onclick="emitSpinWheel()"><span>🎡 旋转！</span></button>
+    </div>
+    <div id="wheel-result" class="game-status"></div>
+  </div>
+
+  <!-- ===== DRAW ===== -->
+  <div id="screen-draw" class="screen game-screen">
+    <h2>🎴 抽签</h2>
+    <p class="game-status" id="draw-status">点击你的签！</p>
+    <div class="draw-area">
+      <div class="draw-box" onclick="emitDrawStick()" id="draw-my-box">
+        <div class="draw-stick" id="draw-my-stick"></div>
+        <p class="draw-label" id="draw-my-label">我的签</p>
+      </div>
+      <div class="draw-box" id="draw-their-box">
+        <div class="draw-stick" id="draw-their-stick"></div>
+        <p class="draw-label" id="draw-their-label">TA的签</p>
+      </div>
+    </div>
+    <div id="draw-result" class="game-status"></div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div id="screen-result" class="screen">
+    <div class="result-animation">
+      <div class="result-dog">
+        <svg viewBox="0 0 150 150" class="dog-svg-result">
+          <ellipse cx="50" cy="42" rx="18" ry="25" fill="#E8A317" transform="rotate(-15,50,42)"/>
+          <ellipse cx="100" cy="42" rx="18" ry="25" fill="#E8A317" transform="rotate(15,100,42)"/>
+          <ellipse cx="75" cy="72" rx="40" ry="36" fill="#FFD700"/>
+          <ellipse cx="75" cy="84" rx="25" ry="20" fill="#FFF8E7"/>
+          <ellipse cx="60" cy="65" rx="7" ry="8" fill="#2D2D2D"/>
+          <ellipse cx="90" cy="65" rx="7" ry="8" fill="#2D2D2D"/>
+          <circle cx="62" cy="67" r="3" fill="#fff"/>
+          <circle cx="92" cy="67" r="3" fill="#fff"/>
+          <ellipse cx="75" cy="78" rx="6" ry="3" fill="#2D2D2D"/>
+          <path d="M68 84 Q75 94 82 84" fill="none" stroke="#2D2D2D" stroke-width="2"/>
+          <ellipse cx="52" cy="78" rx="14" ry="7" fill="#FF9999" opacity="0.4"/>
+          <ellipse cx="98" cy="78" rx="14" ry="7" fill="#FF9999" opacity="0.4"/>
+          <path d="M115 95 Q135 72 130 50" fill="none" stroke="#E8A317" stroke-width="8" stroke-linecap="round" class="result-tail">
+            <animate attributeName="d" values="M115 95 Q135 72 130 50;M115 95 Q140 78 138 55;M115 95 Q135 72 130 50" dur="0.4s" repeatCount="indefinite"/>
+          </path>
+        </svg>
+      </div>
+    </div>
+    <h2 class="result-title">🏆 结果出炉！</h2>
+    <div class="result-box">
+      <div class="winner-box">
+        <span class="result-label">🎉 胜者</span>
+        <span class="winner-name" id="winner-name">——</span>
+      </div>
+      <div class="loser-box">
+        <span class="result-label">😅 败者</span>
+        <span class="loser-name" id="loser-name">——</span>
+      </div>
+    </div>
+    <p class="result-prompt">请看问题 👇</p>
+    <div id="result-question-card" class="question-card-result" style="display:none">
+      <div class="question-category" id="result-q-cat"></div>
+      <div class="question-text" id="result-q-text"></div>
+    </div>
+  </div>
+
+  <!-- ===== QUESTION ===== -->
+  <div id="screen-question" class="screen">
+    <div class="dog-question">
+      <svg viewBox="0 0 120 120" class="dog-svg-small">
+        <ellipse cx="40" cy="35" rx="15" ry="20" fill="#E8A317" transform="rotate(-15,40,35)"/>
+        <ellipse cx="80" cy="35" rx="15" ry="20" fill="#E8A317" transform="rotate(15,80,35)"/>
+        <ellipse cx="60" cy="60" rx="33" ry="30" fill="#FFD700"/>
+        <ellipse cx="60" cy="70" rx="21" ry="17" fill="#FFF8E7"/>
+        <ellipse cx="48" cy="54" rx="6" ry="7" fill="#2D2D2D"/>
+        <ellipse cx="72" cy="54" rx="6" ry="7" fill="#2D2D2D"/>
+        <circle cx="49" cy="56" r="2.5" fill="#fff"/>
+        <circle cx="73" cy="56" r="2.5" fill="#fff"/>
+        <ellipse cx="60" cy="65" rx="5" ry="3" fill="#2D2D2D"/>
+        <path d="M55 70 Q60 77 65 70" fill="none" stroke="#2D2D2D" stroke-width="1.5"/>
+        <path d="M93 78 Q105 60 100 42" fill="none" stroke="#E8A317" stroke-width="6" stroke-linecap="round" class="tail-small">
+          <animate attributeName="d" values="M93 78 Q105 60 100 42;M93 78 Q110 60 106 48;M93 78 Q105 60 100 42" dur="0.5s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+    </div>
+    <h2>💬 真心话时间</h2>
+    <div class="question-card">
+      <div class="question-category" id="question-category">——</div>
+      <div class="question-text" id="question-text">——</div>
+      <div class="question-meta">
+        <span id="question-asker">——</span> 问 <span id="question-answerer">——</span>
+      </div>
+    </div>
+    <div class="question-actions">
+      <button class="btn-outline" onclick="emitPlayAgain()"><span>🎮 再玩一局</span></button>
+      <button class="btn-outline" onclick="location.reload()"><span>🏠 回到首页</span></button>
+    </div>
+  </div>
+
+  <!-- Socket.IO -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
